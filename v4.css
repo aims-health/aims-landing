@@ -464,11 +464,12 @@ footer .wrap{grid-template-columns:1.4fr repeat(4,1fr)}
 @media (max-width:899px){.old-stack{grid-template-columns:1fr 1fr;gap:8px}.old-stack li{font-size:13.5px;padding:12px}.vision{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.collapse .old-stack li,.collapse .aims-tile{animation:none;transition:none;opacity:1;transform:none}}
 
-/* Integrations (home, below "The tools you use now"). Logo tile 300x194, logo 40px high max 180px wide, clear space >= 20px. */
+/* Integrations (home, below "The tools you use now"). Logo tile 300x194 on #13131B, logo 137x40 (max 180 wide), clear space >= 20px.
+   Partner logo files are used as supplied: never recoloured, so a reversed (white) logo only ever sits on this dark tile. */
 .integ-list{display:grid;gap:16px;margin-top:40px}
 .integ-card{display:grid;grid-template-columns:300px 1fr;gap:38px;align-items:center;padding:26px;border-radius:20px;background:var(--surface);border:1px solid var(--line-2)}
 .integ-logo{height:194px;border-radius:14px;background:#13131B;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:20px}
-.integ-logo img{height:40px;max-width:180px;width:auto;display:block}
+.integ-logo img{height:40px;width:auto;max-width:180px;display:block;margin:20px}
 .integ-ph{display:inline-block;padding:10px 14px;border:1px dashed var(--line-2);border-radius:6px;color:var(--t2);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .integ-tag{color:var(--vt);background:rgba(139,61,255,.18)}
 .integ-tx h3{margin:12px 0 0;font-size:24px;letter-spacing:-.015em;color:var(--t1)}
