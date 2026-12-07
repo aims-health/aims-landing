@@ -136,12 +136,11 @@ window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var
 <li>The new platform keeps its database in Sydney (Neon, on Amazon Web Services).</li>
 <li>The app's servers run in Sydney (Vercel).</li>
 </ul>
-<p>AI features on the new platform run through Amazon Web Services' AI service (Amazon Bedrock) in Australia. Meeting recordings are turned into text by Amazon Transcribe in Australia and deleted from that service once the text is made.</p>
+<p>AI features on the new platform run through Amazon Web Services' AI service (Amazon Bedrock) in Australia. Meeting recordings are turned into text by Amazon Transcribe in Australia and deleted from that service once the text is made. Meeting transcripts and summaries are processed in Australia only and are not sent overseas.</p>
 <p>Some services we rely on are based overseas and may process information outside Australia:</p>
 <ul>
 <li>Email is sent through Resend (United States).</li>
 <li>Web traffic passes through Vercel's global network before reaching our Sydney servers.</li>
-<li>If the Australian AI service is not set up or not working, meeting summaries can instead be produced by Anthropic (United States). When that happens, the meeting transcript is sent to Anthropic.</li>
 <li>Until the older version of AiMS is fully switched off, its AI features (if your organisation still uses them) send information to Anthropic (United States), and its read-aloud feature sends text to OpenAI (United States).</li>
 <li>When you speak to the app instead of typing, your device's speech service turns your voice into text: Apple's on iPhone, iPad and Safari, Google's in Chrome and on Android. Your audio may be processed outside Australia.</li>
 <li>The iPhone and iPad app sends technical diagnostics (app version, device type and error events, not your name or health records) to Better Stack (United States) so we can fix faults.</li>
