@@ -129,11 +129,16 @@
           side = f1.x < W / 2 ? 'L' : 'R';
         }
         else if (media.length) {
+          // v6: a [data-wave-pt] marker is an extra waypoint (the hero's back screen), so the line crosses in
+          // front of that screen before it passes behind the phone. Kept in y order with the section's screens.
+          var pts = [].slice.call(s.querySelectorAll('[data-wave-pt]')).filter(visible).map(function (e) { var r = rel(e, ox, oy); return { x: r.x, y: r.y, keep: true }; });
           media.forEach(function (m) {
             var x = m.l + m.w * (m.x < W / 2 ? 0.38 : 0.62);       // a little off-centre, towards the outside
-            P.push({ x: x, y: m.t + m.h * 0.5 });
+            pts.push({ x: x, y: m.t + m.h * 0.5, keep: pts.length > 0 });
             side = m.x < W / 2 ? 'L' : 'R';
           });
+          pts.sort(function (p, q) { return p.y - q.y; });
+          P.push.apply(P, pts);
         } else {
           // no screen to sit behind: use a gutter. Coming from the middle of the page (a timeline, a screen),
           // take the right one, because section headings sit on the left.
@@ -363,6 +368,35 @@
     addEventListener('load', function () { cache(); paint(); });
   }
 
+  // v6 hero depth: the phone and the screen behind it tilt a few degrees with the pointer (4 degrees at most) and
+  // drift apart a little on scroll. Desktop pointers only; off with reduced motion. Transforms only.
+  var hd = document.querySelector('.hero-depth'), hTilt = hd && hd.querySelector('.hero-tilt'), hBack = hd && hd.querySelector('.hero-back-in');
+  if (hd && hTilt && hBack && !reduce && window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var hx = 0, hy = 0, hs = 0, hq = false;
+    var hPaint = function () {
+      hq = false;
+      if (root.classList.contains('measuring')) return;
+      hTilt.style.transform = 'perspective(1600px) rotateY(' + (-6 + hx * 4).toFixed(2) + 'deg) rotateX(' + (2 - hy * 3).toFixed(2) + 'deg) translate3d(0,' + (-hs * 0.04).toFixed(1) + 'px,0)';
+      hBack.style.transform = 'rotateY(' + (18 + hx * 3).toFixed(2) + 'deg) rotateX(' + (5 - hy * 2).toFixed(2) + 'deg) translate3d(' + (-hx * 10).toFixed(1) + 'px,' + (hs * 0.08).toFixed(1) + 'px,0)';
+    };
+    var hTick = function () { if (!hq) { hq = true; requestAnimationFrame(hPaint); } };
+    hd.addEventListener('pointermove', function (e) { var r = hd.getBoundingClientRect(); hx = ((e.clientX - r.left) / r.width - 0.5) * 2; hy = ((e.clientY - r.top) / r.height - 0.5) * 2; hTick(); }, { passive: true });
+    hd.addEventListener('pointerleave', function () { hx = 0; hy = 0; hTick(); }, { passive: true });
+    addEventListener('scroll', function () { var y = window.pageYOffset; if (y < 1200) { hs = y; hTick(); } }, { passive: true });
+    hPaint();
+  }
+
+  // v6 pause control for the hero clip (WCAG 2.2.2). A paused clip stays paused when it scrolls back into view.
+  var vt = document.querySelector('[data-vid-toggle]');
+  if (vt) {
+    var hv = vt.parentNode.querySelector('video.clip');
+    vt.addEventListener('click', function () {
+      var off = vt.getAttribute('aria-pressed') !== 'true';
+      vt.setAttribute('aria-pressed', off ? 'true' : 'false'); vt.textContent = off ? 'Play video' : 'Pause video';
+      if (hv) { hv.dataset.userPaused = off ? '1' : ''; if (off) hv.pause(); else { var pp = hv.play(); if (pp && pp.catch) pp.catch(function () {}); } }
+    });
+  }
+
   // demo clips: silent loops that play only while at least half on screen; poster only with reduced motion
   var vids = document.querySelectorAll('video.clip');
   if (vids.length && 'IntersectionObserver' in window) {
@@ -381,7 +415,7 @@
       es.forEach(function (e) {
         var v = e.target;
         if (reduce) { v.pause(); return; }
-        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else if (!v.paused) v.pause();
+        if (e.isIntersecting) { if (v.dataset.userPaused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else if (!v.paused) v.pause();
       });
     }, { threshold: 0.5 });
     for (var vi = 0; vi < vids.length; vi++) vio.observe(vids[vi]);
