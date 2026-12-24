@@ -165,7 +165,9 @@ p{color:var(--t2)}
 .pg-hero{padding:0 0 110px}
 .pg-hero .hero-grid{grid-template-columns:1fr 1fr}
 .pg-hero.solo .hero-grid{grid-template-columns:1fr}
-.pg-hero h1{font-size:64px}
+.pg-hero h1{font-size:64px;margin-top:18px}
+.pg-hero .hero-grid .tx>.lead{margin-top:24px}
+.pg-hero .hero-grid .tx>.ctas{margin-top:36px}
 
 /* FAQ, contact, legal */
 .faqg{display:grid;grid-template-columns:240px 1fr;gap:56px}
